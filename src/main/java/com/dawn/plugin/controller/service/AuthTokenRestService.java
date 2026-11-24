@@ -40,7 +40,7 @@ public class AuthTokenRestService {
         return new Response<>().success().data(map);
     }
 
-    public Object appendEncrypt(String body) {
+    public Response<Object> appendEncrypt(String body) {
         /* 必须包含加解密处理机制 */
         log.debug(LogEnmu.LOG2.value(), "appendEncrypt.body", body);
         Response<Object> response = new Response<>().success()
@@ -50,7 +50,7 @@ public class AuthTokenRestService {
         return response;
     }
 
-    public Object signature(String body) {
+    public Response<Object> signature(String body) {
         Map<String, Object> map = HashMap.newHashMap(VarEnmu.FOUR.ivalue());
         map.put(VarEnmu.AUTHTOKEN.value(), "123");
         map.put("encrypt", "加解密信息");
@@ -59,7 +59,7 @@ public class AuthTokenRestService {
         return new Response<>().data(map).success().message(body);
     }
 
-    public Object signature2(String body) {
+    public Response<Object> signature2(String body) {
         Map<String, Object> map = HashMap.newHashMap(VarEnmu.FOUR.ivalue());
         map.put(VarEnmu.AUTHTOKEN.value(), "123");
         map.put("encrypt", "不含加解密信息");
@@ -68,7 +68,7 @@ public class AuthTokenRestService {
         return new Response<>().data(map).success().message(body);
     }
 
-    public Object param(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
+    public Response<Object> param(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
         Map<String, Object> map = HashMap.newHashMap(VarEnmu.FOUR.ivalue());
         map.put("userid", userid);
         map.put("tabUser", tabUser);

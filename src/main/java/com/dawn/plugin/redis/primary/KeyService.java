@@ -62,7 +62,7 @@ public interface KeyService {
      * @param lastKey [key 末尾串 标识: redis.key: xxxx-xxxx-lastKey]
      * @return String 返回串，定长补 0
      */
-    String getKeyLen16(String lastKey);
+    //String getKeyLen16(String lastKey);
 
     /**
      * 获取 algorithm-key

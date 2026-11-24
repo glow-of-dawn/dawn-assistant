@@ -6,7 +6,6 @@ import com.dawn.plugin.enmu.VarEnmu;
 import com.dawn.plugin.entity.ccore.TabUser;
 import com.dawn.plugin.entity.ccore.ViewOrguser;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,9 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author hforest-480s
  */
-@Slf4j
 @RestController
-@RequestMapping(value = "/rest/authtoken/service/")
+@RequestMapping(value = "/rest/authtoken/service")
 @ConditionalOnProperty(name = {"plugin-status.auth-status", "plugin-rest-controller.auth-status"}, havingValue = "enable", matchIfMissing = true)
 public class AuthTokenRestController {
 
@@ -57,14 +55,14 @@ public class AuthTokenRestController {
     }
 
     @Authtoken(openAuthtoken = true, openSignature = true)
-    @PostMapping("/signature2")
-    public Object signature2(@RequestBody String body) {
+    @PostMapping(path = "/signature2", produces = "application/json;charset=UTF-8")
+    public Response<Object> signature2(@RequestBody String body) {
         return authTokenRestService.signature2(body);
     }
 
     @Authtoken(openAuthtoken = true)
     @GetMapping("/param")
-    public Object param(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
+    public Response<Object> param(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
         return authTokenRestService.param(userid, tabUser, viewOrguser);
     }
 

@@ -86,15 +86,15 @@ public class AuthTokenAccountsRestService {
         String txt;
         /* 默认 AES 算法 */
         String algorithm = infoMap.getOrDefault(AlgEnmu.ALGORITHM.algorithm(), AlgEnmu.AES.algorithm());
-        var keyLen16 = redisKeyService.getKeyLen16(VarEnmu.KEY.value());
+        var algorithmKey = redisKeyService.getAlgorithmKey(atoken);
         switch (algorithm) {
             case "AES":
-                map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), redisKeyService.getAlgorithmKey(atoken));
-                txt = CryptUtil.encryptAesBase64(keyLen16, body);
+                map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), algorithmKey);
+                txt = CryptUtil.encryptAesBase64(algorithmKey, body);
                 break;
             case "SM4":
-                map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), redisKeyService.getAlgorithmKey(atoken));
-                txt = CryptUtil.encryptSm4Base64(keyLen16, body);
+                map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), algorithmKey);
+                txt = CryptUtil.encryptSm4Base64(algorithmKey, body);
                 break;
             case "SM2":
                 /* 服务端密钥对 */
@@ -102,9 +102,9 @@ public class AuthTokenAccountsRestService {
                 /* 客户端密钥对 */
                 var clientSm2Map = CryptUtil.generateSm2Key();
                 Map<String, String> clientKeyMap = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
-                var priksm4 = CryptUtil.encryptSm4Base64(keyLen16, clientSm2Map.get(VarEnmu.PRIVATE_KEY.value()));
+                var priksm4 = CryptUtil.encryptSm4Base64(algorithmKey, clientSm2Map.get(VarEnmu.PRIVATE_KEY.value()));
                 clientKeyMap.put(VarEnmu.PRIVATE_KEY.value(), priksm4);
-                var pubksm4 = CryptUtil.encryptSm4Base64(keyLen16, serverSm2Map.get(VarEnmu.PUBLIC_KEY.value()));
+                var pubksm4 = CryptUtil.encryptSm4Base64(algorithmKey, serverSm2Map.get(VarEnmu.PUBLIC_KEY.value()));
                 clientKeyMap.put(VarEnmu.PUBLIC_KEY.value(), pubksm4);
                 map.put(AlgEnmu.ALGORITHM_MAP.algorithm(), clientKeyMap);
                 redisTemplate.opsForValue().set(
@@ -123,7 +123,7 @@ public class AuthTokenAccountsRestService {
 
         map.put("firsttime", time);
         map.put(VarEnmu.BODY.value(), txt);
-        map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), keyLen16);
+        map.put(AlgEnmu.ALGORITHM_KEY.algorithm(), algorithmKey);
         map.put(AlgEnmu.ALGORITHM.algorithm(), algorithm);
         map.put(AlgEnmu.HASH_TYPE.algorithm(), AlgEnmu.SHA256.algorithm());
         map.forEach((k, v) -> redisTemplate.opsForHash().put(key, k, v));

@@ -3,7 +3,6 @@ package com.dawn.plugin.controller;
 import com.dawn.plugin.controller.service.CryptRestService;
 import com.dawn.plugin.util.Response;
 import lombok.SneakyThrows;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author hforest-480s
  */
-@Slf4j
 @RestController
 @RequestMapping(value = "/rest/crypt")
 @ConditionalOnProperty(name = {"plugin-rest-controller.crypt-status"}, havingValue = "enable", matchIfMissing = true)

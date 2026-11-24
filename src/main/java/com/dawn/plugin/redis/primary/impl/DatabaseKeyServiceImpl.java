@@ -84,17 +84,17 @@ public class DatabaseKeyServiceImpl extends AbstractRedisKeyService implements K
      * @param lastKey [key 末尾串 标识: redis.key: x-x-lastKey]
      * @return String 返回串，定长补 0
      */
-    @Override
-    public String getKeyLen16(final String lastKey) {
-        log.debug(LogEnmu.LOG2.value(), "设置aeskey", lastKey);
-        TabParams tabParams = tabParamsMapper.findByAny(config.getSpringApplicationName(), AlgEnmu.ALGORITHM.name(), lastKey);
-        if (Objects.isNull(tabParams)) {
-            log.warn(LogEnmu.LOG3.value(), "getKeyLen16", config.getSpringApplicationName(), "AES:".concat(lastKey));
-            return RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue());
-        } else {
-            return tabParams.getParamsValue();
-        }
-    }
+//    @Override
+//    public String getKeyLen16(final String lastKey) {
+//        log.debug(LogEnmu.LOG2.value(), "设置aeskey", lastKey);
+//        TabParams tabParams = tabParamsMapper.findByAny(config.getSpringApplicationName(), AlgEnmu.ALGORITHM.name(), lastKey);
+//        if (Objects.isNull(tabParams)) {
+//            log.warn(LogEnmu.LOG3.value(), "getKeyLen16", config.getSpringApplicationName(), "AES:".concat(lastKey));
+//            return RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue());
+//        } else {
+//            return tabParams.getParamsValue();
+//        }
+//    }
 
     @Override
     public String getAlgorithmKey(final String authToken) {

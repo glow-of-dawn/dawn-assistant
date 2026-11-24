@@ -6,7 +6,6 @@ import com.dawn.plugin.enmu.VarEnmu;
 import com.dawn.plugin.util.CryptUtil;
 import com.dawn.plugin.util.RandomUtil;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +18,6 @@ import java.util.Map;
  *
  * @author bhyt2
  */
-@Slf4j
 @Service
 @ConditionalOnProperty(name = {"plugin-rest-controller.crypt-status"}, havingValue = "enable", matchIfMissing = true)
 public class CryptRestService {
@@ -34,7 +32,7 @@ public class CryptRestService {
         Map<String, String> cryptMap = config.getMapperLowerCamel().readValue(body, Map.class);
         var algorithmType = cryptMap.getOrDefault(VarEnmu.TYPE.value(), VarEnmu.NONE.value());
         var data = cryptMap.getOrDefault(VarEnmu.DATA.value(), VarEnmu.NONE.value());
-        var algorithmKey = cryptMap.get(AlgEnmu.ALGORITHM_KEY.algorithm());
+        var algorithmKey = cryptMap.getOrDefault(AlgEnmu.ALGORITHM_KEY.algorithm(), RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue()));
         var algorithmIv = cryptMap.getOrDefault(AlgEnmu.ALGORITHM_IV.algorithm(), algorithmKey);
         var privateKey = cryptMap.get(VarEnmu.PRIVATE_KEY.value());
         var publicKey = cryptMap.get(VarEnmu.PUBLIC_KEY.value());
@@ -48,17 +46,17 @@ public class CryptRestService {
         } else {
             cryptMap.put(VarEnmu.MESSAGE.value(), value1.equals(data) ? "结果可用" : "结果不可用");
         }
-        cryptMap.put(AlgEnmu.ALGORITHM_KEY.algorithm(), RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue()));
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.ONE.value()), "sm4-encrypt");
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.TWO.value()), "sm4-decrypt");
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.THREE.value()), "aes-encrypt");
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.FOUR.value()), "aes-decrypt");
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.FIVE.value()), "sm2-encrypt");
-        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.SIX.value()), "sm2-decrypt");
+        cryptMap.put(AlgEnmu.ALGORITHM_KEY.algorithm(), algorithmKey);
         cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.SEVEN.value()), "base64-encode");
         cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.EIGHT.value()), "base64-decode");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.THREE.value()), "aes-encrypt");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.FOUR.value()), "aes-decrypt");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.ONE.value()), "sm4-encrypt");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.TWO.value()), "sm4-decrypt");
         cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.NINE.value()), "rsa-encrypt");
         cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.TEN.value()), "rsa-decrypt");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.FIVE.value()), "sm2-encrypt");
+        cryptMap.put(VarEnmu.TYPE.value().concat(VarEnmu.SIX.value()), "sm2-decrypt");
         return new Response<>().data(cryptMap).success().message(value1.equals(data) ? "结果无输出" : "结果已输出");
     }
 

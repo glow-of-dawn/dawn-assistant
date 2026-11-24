@@ -94,10 +94,10 @@ public class RedisKeyService extends AbstractRedisKeyService implements KeyServi
      * @param lastKey [key 末尾串 标识: redis.key: x-x-lastKey]
      * @return String 返回串，定长补 0
      */
-    @Override
-    public String getKeyLen16(String lastKey) {
-        return keyService.getKeyLen16(lastKey);
-    }
+//    @Override
+//    public String getKeyLen16(String lastKey) {
+//        return keyService.getKeyLen16(lastKey);
+//    }
 
     /**
      * 获取 algorithm-key

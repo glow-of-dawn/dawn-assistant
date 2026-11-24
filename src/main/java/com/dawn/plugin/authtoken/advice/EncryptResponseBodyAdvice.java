@@ -11,6 +11,7 @@ import com.dawn.plugin.enmu.VarEnmu;
 import com.dawn.plugin.except.GlobalControllerAdvice;
 import com.dawn.plugin.util.CryptUtil;
 import com.dawn.plugin.util.PluginAssert;
+import com.dawn.plugin.util.RandomUtil;
 import com.dawn.plugin.util.Response;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +25,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
-import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
@@ -95,8 +95,8 @@ public class EncryptResponseBodyAdvice implements ResponseBodyAdvice<Object> {
         HttpHeaders headers = request.getHeaders();
         String algorithm = atoken.openEncrypt() ? sessionMap.get(AlgEnmu.ALGORITHM.algorithm()) : VarEnmu.NONE.value();
         var algorithmKey = sessionMap.get(AlgEnmu.ALGORITHM_KEY.algorithm());
-        var algorithmIv = Optional.ofNullable(headers.getFirst(AlgEnmu.ALGORITHM_IV.algorithm())).orElse(algorithmKey);
-        response.getHeaders().add(AlgEnmu.ALGORITHM_IV.algorithm(), Encode.forHtmlContent(algorithmIv));
+        var algorithmIv = Encode.forHtmlContent(Optional.ofNullable(headers.getFirst(AlgEnmu.ALGORITHM_IV.algorithm())).orElse(RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue())));
+        response.getHeaders().add(AlgEnmu.ALGORITHM_IV.algorithm(), algorithmIv);
         response.getHeaders().add(AlgEnmu.ALGORITHM.algorithm(), Encode.forHtmlContent(algorithm));
 
         /* 返回认证信息 */
@@ -112,12 +112,8 @@ public class EncryptResponseBodyAdvice implements ResponseBodyAdvice<Object> {
             var res = new Response<>().success().data(clientMap);
             resBody = config.getMapperLowerCamel().writeValueAsString(res);
             algorithm = Optional.ofNullable(headers.getFirst(AlgEnmu.ALGORITHM_IFACE.algorithm())).orElse(algorithm);
-            algorithmKey = loadParams.loadKey(AlgEnmu.ALGORITHM.algorithm(), VarEnmu.KEY.value());
-            Assert.hasText(algorithmKey, "请配置默认密钥");
-            algorithmIv = Optional.ofNullable(headers.getFirst(AlgEnmu.ALGORITHM_IV.algorithm())).orElse(algorithmKey);
             response.getHeaders().remove(AlgEnmu.ALGORITHM.algorithm());
-            /* 不应当响应 提供加密方式 headers . add algorithm */
-            response.getHeaders().add(AlgEnmu.ALGORITHM.algorithm(), Encode.forHtmlContent(VarEnmu.SESSION_ID.value()));
+            /* 不返回加密方式 headers . add algorithm */
             log.info(LogEnmu.LOG3.value(), "auth-token", sessionMap.getOrDefault(VarEnmu.SESSION_ID.value(), VarEnmu.NONE.value()), sessionMap.get(VarEnmu.AUTH_TOKEN.value()));
         }
 

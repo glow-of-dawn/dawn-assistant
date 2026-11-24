@@ -80,15 +80,14 @@ public class PluginAuthtokenInterceptor implements HandlerInterceptor {
                 PluginAssert.notHttp200(response);
 
                 /* sessionMap */
-                Map<String, String> sessionMap = response.getData() instanceof Map map
-                    ? map : LinkedHashMap.newLinkedHashMap(VarEnmu.SIXTEEN.ivalue());
+                Map<?, ?> sessionMap = response.getData() instanceof Map<?, ?> map ? map : LinkedHashMap.newLinkedHashMap(VarEnmu.SIXTEEN.ivalue());
 
                 /* 权限校验 */
                 response = requestRightHandle.handle(atoken);
                 PluginAssert.notHttp200(response);
 
                 /* 更新 auth-token-expires 10分钟内有效 */
-                String authToken = sessionMap.get(VarEnmu.AUTH_TOKEN.value());
+                String authToken = String.valueOf(sessionMap.get(VarEnmu.AUTH_TOKEN.value()));
                 redisTemplate.expire(redisAuthtokenKey.concat(authToken), Duration.ofSeconds(redisKeyService.getRedisShot10mExpires()));
             });
         return true;

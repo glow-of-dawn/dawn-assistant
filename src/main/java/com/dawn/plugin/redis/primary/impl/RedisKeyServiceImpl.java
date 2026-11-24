@@ -4,7 +4,6 @@ import com.dawn.plugin.config.PluginConfig;
 import com.dawn.plugin.enmu.AlgEnmu;
 import com.dawn.plugin.enmu.LogEnmu;
 import com.dawn.plugin.enmu.VarEnmu;
-import com.dawn.plugin.entity.ccore.TabParams;
 import com.dawn.plugin.mapper.ccore.TabParamsMapper;
 import com.dawn.plugin.redis.primary.AbstractRedisKeyService;
 import com.dawn.plugin.redis.primary.KeyService;
@@ -16,7 +15,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -54,23 +52,23 @@ public class RedisKeyServiceImpl extends AbstractRedisKeyService implements KeyS
      * @param lastKey [key 末尾串 标识: redis.key: x-x-lastKey]
      * @return String 返回串，定长补 0
      */
-    @Override
-    public String getKeyLen16(final String lastKey) {
-        log.debug(LogEnmu.LOG2.value(), "设置aeskey", lastKey);
-        String key = redisAesHeader.concat(lastKey);
-        String aes = (String) redisTemplate.opsForValue().get(key);
-        if (Objects.isNull(aes)) {
-            TabParams tabParams = tabParamsMapper.findByAny(config.getSpringApplicationName(), AlgEnmu.ALGORITHM.algorithm(), lastKey);
-            if (Objects.isNull(tabParams)) {
-                log.warn(LogEnmu.LOG3.value(), "getKeyLen16", config.getSpringApplicationName(), "AES:".concat(lastKey));
-                aes = RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue());
-            } else {
-                aes = tabParams.getParamsValue();
-                redisTemplate.opsForValue().set(key, aes, Duration.ofSeconds(this.redisShot5mExpires));
-            }
-        }
-        return aes;
-    }
+//    @Override
+//    public String getKeyLen16(final String lastKey) {
+//        log.debug(LogEnmu.LOG2.value(), "设置aeskey", lastKey);
+//        String key = redisAesHeader.concat(lastKey);
+//        String aes = (String) redisTemplate.opsForValue().get(key);
+//        if (Objects.isNull(aes)) {
+//            TabParams tabParams = tabParamsMapper.findByAny(config.getSpringApplicationName(), AlgEnmu.ALGORITHM.algorithm(), lastKey);
+//            if (Objects.isNull(tabParams)) {
+//                log.warn(LogEnmu.LOG3.value(), "getKeyLen16", config.getSpringApplicationName(), "AES:".concat(lastKey));
+//                aes = RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue());
+//            } else {
+//                aes = tabParams.getParamsValue();
+//                redisTemplate.opsForValue().set(key, aes, Duration.ofSeconds(this.redisShot5mExpires));
+//            }
+//        }
+//        return aes;
+//    }
 
     @Override
     public String getAlgorithmKey(final String authToken) {
