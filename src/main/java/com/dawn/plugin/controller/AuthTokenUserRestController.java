@@ -2,9 +2,6 @@ package com.dawn.plugin.controller;
 
 import com.dawn.plugin.authtoken.Authtoken;
 import com.dawn.plugin.controller.service.AuthTokenUserRestService;
-import com.dawn.plugin.entity.ccore.TabUser;
-import com.dawn.plugin.entity.ccore.ViewOrguser;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,7 +17,6 @@ import tools.jackson.core.JacksonException;
  *
  * @author hforest-480s
  */
-@Slf4j
 @RestController
 @RequestMapping(value = "/rest/authtoken/user")
 @ConditionalOnProperty(name = {"plugin-rest-controller.user-status"}, havingValue = "enable", matchIfMissing = true)
@@ -41,8 +37,8 @@ public class AuthTokenUserRestController {
 
     @Authtoken(openAuthtoken = true)
     @GetMapping("/self")
-    public Object getSelf(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
-        return authTokenUserRestService.getSelf(userid, tabUser, viewOrguser);
+    public Object getSelf(@RequestHeader(value = "auth-token", defaultValue = "") String authToken) {
+        return authTokenUserRestService.getSelf(authToken);
     }
 
     @Authtoken(openAuthtoken = true)

@@ -3,7 +3,6 @@ package com.dawn.plugin.authtoken.advice;
 import cn.hutool.crypto.Padding;
 import com.dawn.plugin.authtoken.Authtoken;
 import com.dawn.plugin.authtoken.impl.RequestSignatureHandleImpl;
-import com.dawn.plugin.config.LoadParams;
 import com.dawn.plugin.config.PluginConfig;
 import com.dawn.plugin.enmu.AlgEnmu;
 import com.dawn.plugin.enmu.LogEnmu;
@@ -47,16 +46,13 @@ public class EncryptResponseBodyAdvice implements ResponseBodyAdvice<Object> {
     @Value("#{'${plugin-params.authtoken-path:/rest/authtoken/service/authtoken}'}")
     private String authtokenPath;
     private final PluginConfig config;
-    private final LoadParams loadParams;
     private final MethodAnnotationHandler methodAnnotationHandler;
     private final RequestSignatureHandleImpl requestSignatureHandle;
 
     public EncryptResponseBodyAdvice(final PluginConfig config,
-                                     final LoadParams loadParams,
                                      final MethodAnnotationHandler methodAnnotationHandler,
                                      final RequestSignatureHandleImpl requestSignatureHandle) {
         this.config = config;
-        this.loadParams = loadParams;
         this.methodAnnotationHandler = methodAnnotationHandler;
         this.requestSignatureHandle = requestSignatureHandle;
     }

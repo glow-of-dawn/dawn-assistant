@@ -2,8 +2,6 @@ package com.dawn.plugin.controller.service;
 
 import com.dawn.plugin.config.PluginConfig;
 import com.dawn.plugin.enmu.VarEnmu;
-import com.dawn.plugin.entity.ccore.TabUser;
-import com.dawn.plugin.entity.ccore.ViewOrguser;
 import com.dawn.plugin.util.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,6 +31,8 @@ public class AuthTokenUserRestService {
 
     @Value("#{'${plugin-params.session.user-keys:userid,groupid,orgtypeid}'}")
     private String sessionUserKeys;
+    @Value("#{'${plugin-params.session.user-info:userid,tabUser,viewOrguser}'}")
+    private String sessionUserInfo;
     @Value("#{'${spring.application.name}:authtoken:'}")
     private String redisAuthtokenKey;
     private final PluginConfig config;
@@ -56,11 +56,11 @@ public class AuthTokenUserRestService {
         return new Response<>().success().message("完成信息同步");
     }
 
-    public Object getSelf(String userid, TabUser tabUser, ViewOrguser viewOrguser) {
-        Map<String, Object> map = HashMap.newHashMap(VarEnmu.FOUR.ivalue());
-        map.put("userid", userid);
-        map.put("tabUser", tabUser);
-        map.put("viewOrguser", viewOrguser);
+    public Object getSelf(String authToken) {
+        var map = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
+        var sMap = redisTemplate.opsForHash().entries(redisAuthtokenKey.concat(authToken));
+        Arrays.stream(sessionUserInfo.split(VarEnmu.COMMA.value()))
+            .forEach(key -> map.put(key, sMap.get(key)));
         return new Response<>().data(map).success();
     }
 
