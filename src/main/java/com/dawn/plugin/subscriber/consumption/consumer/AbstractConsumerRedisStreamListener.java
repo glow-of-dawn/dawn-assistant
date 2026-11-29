@@ -3,7 +3,10 @@ package com.dawn.plugin.subscriber.consumption.consumer;
 import com.dawn.plugin.config.PluginConfig;
 import com.dawn.plugin.enmu.LogEnmu;
 import com.dawn.plugin.enmu.VarEnmu;
+import com.dawn.plugin.entity.ctemp.Temp;
+import com.dawn.plugin.mapper.ctemp.TempMapper;
 import com.dawn.plugin.util.ConvertUtil;
+import com.dawn.plugin.util.RandomUtil;
 import com.dawn.plugin.util.Response;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -18,10 +21,14 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.stream.StreamListener;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -160,6 +167,38 @@ public abstract class AbstractConsumerRedisStreamListener implements StreamListe
             messageJson = messageCompress;
         }
         return messageJson;
+    }
+
+    /**
+     * [测试专用]
+     */
+    protected void data(TempMapper tempMapper,
+                        String messageJson,
+                        String type) {
+        Map<?, ?> map = config.getMapperLowerCamel().readValue(messageJson, Map.class);
+        Temp temp = config.getMapperLowerCamel().convertValue(map, Temp.class);
+        var tt = tempMapper.find(temp.getId());
+        Optional.ofNullable(tt)
+            .ifPresentOrElse(
+                t -> {
+                    t.setC4(t.getC4().add(BigDecimal.ONE));
+                    t.setC5(LocalDate.now(PluginConfig.ZONE));
+                    t.setC3(LocalDateTime.now(PluginConfig.ZONE));
+                    t.setC1(type);
+                    t.setC2(RandomUtil.getRandomChar(VarEnmu.SIX.ivalue()));
+                    tempMapper.edit(t);
+                    log.info(LogEnmu.LOG2.value(), "消费-redis-edit", t.getId());
+                },
+                () -> {
+                    temp.setC4(BigDecimal.ZERO);
+                    temp.setC5(LocalDate.now(PluginConfig.ZONE));
+                    temp.setC3(LocalDateTime.now(PluginConfig.ZONE));
+                    temp.setC1(type);
+                    temp.setC2(RandomUtil.getRandomChar(VarEnmu.SIX.ivalue()));
+                    tempMapper.create(temp);
+                    log.info(LogEnmu.LOG2.value(), "消费-redis-create", temp.getId());
+                }
+            );
     }
 
 }

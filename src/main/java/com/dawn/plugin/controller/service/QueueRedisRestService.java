@@ -12,7 +12,6 @@ import com.dawn.plugin.util.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -71,7 +70,7 @@ public class QueueRedisRestService {
                                                  int rangeCnt,
                                                  int itemCnt) {
         IntStream.range(VarEnmu.ONE.ivalue(), VarEnmu.ONE.ivalue() + rangeCnt)
-            .forEach(index -> {
+            .forEach(_ -> {
                 List<Map<String, Object>> itemList = new ArrayList<>(VarEnmu.SIXTEEN.ivalue());
                 IntStream.range(VarEnmu.ONE.ivalue(), VarEnmu.ONE.ivalue() + itemCnt)
                     .forEach(idx -> {

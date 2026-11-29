@@ -2,7 +2,6 @@ package com.dawn.plugin.controller;
 
 import com.dawn.plugin.controller.service.QueueRedisRestService;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +19,6 @@ import java.util.Map;
  *
  * @author hforest-480s
  */
-@Slf4j
 @RestController
 @RequestMapping(value = "/rest/queue/redis")
 @ConditionalOnProperty(name = {"plugin-status.subscriber-redis-status", "plugin-rest-controller.redis-status"}, havingValue = "enable")

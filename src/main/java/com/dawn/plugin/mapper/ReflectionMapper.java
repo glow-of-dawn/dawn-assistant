@@ -46,7 +46,7 @@ public class ReflectionMapper {
      * @return Object
      **/
     public Object invokeMethod(String body) throws InvocationTargetException, IllegalAccessException {
-        Map<String, Object> tabMap = config.getMapperLowerCamel().readValue(body, Map.class);
+        Map<?, ?> tabMap = config.getMapperLowerCamel().readValue(body, Map.class);
         AtomicReference<String> atomMapperName = new AtomicReference<>(VarEnmu.NONE.value());
         config.getBeans().stream()
             .filter(name -> name.contains("Mapper"))
