@@ -17,9 +17,6 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
 
@@ -65,22 +62,21 @@ public class QueueRedisRestService {
         return producerRedisService.sendMessage(queueName, body);
     }
 
-    public Response<Object> producerRedisMessage(String streamKeyHeader,
-                                                 String queueName,
-                                                 int rangeCnt,
+    public Response<Object> producerRedisMessage(int rangeCnt,
                                                  int itemCnt) {
+        log.info(LogEnmu.LOG3.value(), "producer-redis-message", rangeCnt, itemCnt);
         IntStream.range(VarEnmu.ONE.ivalue(), VarEnmu.ONE.ivalue() + rangeCnt)
-            .forEach(_ -> {
-                List<Map<String, Object>> itemList = new ArrayList<>(VarEnmu.SIXTEEN.ivalue());
-                IntStream.range(VarEnmu.ONE.ivalue(), VarEnmu.ONE.ivalue() + itemCnt)
-                    .forEach(idx -> {
-                        Map<String, Object> itemMap = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
-                        itemMap.put(VarEnmu.ID.value(), idx);
-                        itemMap.put(VarEnmu.TOKEN.value(), VarEnmu.TOKEN.value().concat(String.valueOf(idx)));
-                        itemList.add(itemMap);
-                    });
-                producerRedisService.sendMessage(streamKeyHeader, queueName, itemList);
-            });
+            .forEach(_ -> IntStream.range(VarEnmu.ONE.ivalue(), VarEnmu.ONE.ivalue() + itemCnt)
+                .forEach(idx -> {
+                    var queueName = ((idx & VarEnmu.ONE.ivalue()) == VarEnmu.ONE.ivalue() ? VarEnmu.MASTER : VarEnmu.SLAVE).value();
+                    var id = queueName
+                        .concat(VarEnmu.SLIGHTLY.value())
+                        .concat(RandomUtil.getRandomChar(VarEnmu.FOUR.ivalue()))
+                        .concat(VarEnmu.SLIGHTLY.value())
+                        .concat(String.valueOf(idx));
+                    producerRedisService.sendMessage(queueName, Map.of(VarEnmu.ID.value(), id));
+                })
+            );
         return new Response<>().success();
     }
 

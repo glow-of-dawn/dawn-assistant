@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -40,12 +39,9 @@ public class QueueRedisRestController {
         return queueRedisRestService.producerRedisService(queueName, body);
     }
 
-    @GetMapping("/producer/send/message/{streamKeyHeader}/{queueName}")
-    public Response<Object> producerRedisMessage(@PathVariable String streamKeyHeader,
-                                                 @PathVariable String queueName,
-                                                 @RequestHeader(value = "range-cnt", defaultValue = "1") int rangeCnt,
-                                                 @RequestHeader(value = "item-cnt", defaultValue = "10") int itemCnt) {
-        return queueRedisRestService.producerRedisMessage(streamKeyHeader, queueName, rangeCnt, itemCnt);
+    @GetMapping("/producer/send/message/{rangeCnt}/{itemCnt}")
+    public Response<Object> producerRedisMessage(@PathVariable int rangeCnt, @PathVariable int itemCnt) {
+        return queueRedisRestService.producerRedisMessage(rangeCnt, itemCnt);
     }
 
     @GetMapping("/producer/test")
