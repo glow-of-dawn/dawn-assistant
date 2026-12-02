@@ -138,17 +138,6 @@ public abstract class AbstractRedisKeyService {
     }
 
     /**
-     * 获取一个16位随机串 可用做AES、SM4口令
-     *
-     * @param lastKey [key 末尾串 标识: redis.key: xxxx-xxxx-lastKey]
-     * @return String 返回串，定长补 0
-     */
-//    public String getKeyLen16(final String lastKey) {
-//        log.debug(LogEnmu.LOG4.value(), "[getKeyLen16]函数待实现");
-//        return "[getKeyLen16]函数待实现";
-//    }
-
-    /**
      * 获取 algorithm-key
      *
      * @param authToken [authToken]

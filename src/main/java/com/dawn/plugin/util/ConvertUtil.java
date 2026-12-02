@@ -107,8 +107,12 @@ public class ConvertUtil {
      * @param defValue [defValue]
      * @return {@code Map<String, Object>}
      */
-    public Map<String, Object> getFieldMap(Map<String, String> transMap, String srcField, Map<String, Object> srcMap, String tagField,
-                                           Map<String, Object> tagMap, Object defValue) {
+    public Map<String, Object> getFieldMap(Map<String, String> transMap,
+                                           String srcField,
+                                           Map<String, Object> srcMap,
+                                           String tagField,
+                                           Map<String, Object> tagMap,
+                                           Object defValue) {
         log.debug(LogEnmu.LOG7.value(), "组件预定义字段.src", srcField, srcMap, ".tar", tagField, tagMap, defValue);
         String[] reqSrcBodyFields = transMap.get(srcField).split(regSplit);
         String[] reqTagBodyFields = transMap.get(tagField).split(regSplit);
@@ -154,74 +158,6 @@ public class ConvertUtil {
             .filter(field -> VarEnmu.NONE.value().equals(tagMap.getOrDefault(field, VarEnmu.NONE.value())))
             .forEach(field -> tagMap.put(field, srcsMap.getOrDefault(fieldMap.get(field), VarEnmu.NONE.value())));
         return tagMap;
-    }
-
-    /**
-     * [第二字符替换 解决 config.getMapperLowerCamel().convertValue(inczdmtqz1Map, TabTransRecord.class)]
-     *
-     * @param key         [key]
-     * @param isUpperCase [isUpperCase]
-     * @return java.lang.String
-     **/
-    public static String secondChar(String key, boolean isUpperCase) {
-        StringBuilder sb = new StringBuilder(key);
-        String seChar = isUpperCase ? sb.substring(1, 2).toUpperCase() : sb.substring(1, 2).toLowerCase();
-        sb.replace(1, 2, seChar);
-        return sb.toString();
-    }
-
-    /**
-     * [字符串转换成十六进制值]
-     *
-     * @param bin String 我们看到的要转换成十六进制的字符串
-     * @return String
-     */
-    public static String string2hex(String bin) {
-        char[] digital = "0123456789ABCDEF".toCharArray();
-        StringBuilder sb = new StringBuilder();
-        byte[] bs = bin.getBytes();
-        int bit;
-        for (byte b : bs) {
-            bit = (b & VarEnmu.NUM_0X0F0.ivalue()) >> VarEnmu.FOUR.ivalue();
-            sb.append(digital[bit]);
-            bit = b & VarEnmu.NUM_0X0F.ivalue();
-            sb.append(digital[bit]);
-        }
-        return sb.toString();
-    }
-
-    /**
-     * [十六进制转换字符串]
-     *
-     * @param hex String 十六进制
-     * @return String 转换后的字符串
-     */
-    public static String hex2String(String hex) {
-        String digital = "0123456789ABCDEF";
-        char[] hex2char = hex.toCharArray();
-        byte[] bytes = new byte[hex.length() / 2];
-        int temp;
-        for (int i = 0; i < bytes.length; i++) {
-            temp = digital.indexOf(hex2char[2 * i]) * VarEnmu.SIXTEEN.ivalue();
-            temp += digital.indexOf(hex2char[2 * i + 1]);
-            bytes[i] = (byte) (temp & VarEnmu.NUM_0XFF.ivalue());
-        }
-        return new String(bytes);
-    }
-
-    /**
-     * [byte[] -- String]
-     *
-     * @param txtString [txtString]
-     * @return String 转换后的字符串
-     */
-    public static String string2byte(String txtString) {
-        byte[] bbs = txtString.getBytes(StandardCharsets.UTF_8);
-        String u = Base64.getEncoder().encodeToString(bbs);
-        byte[] bs = Base64.getDecoder().decode(u);
-        String ul = new String(bs, StandardCharsets.UTF_8);
-        log.info(LogEnmu.LOG3.value(), txtString, u, ul);
-        return ul;
     }
 
     /**

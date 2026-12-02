@@ -12,7 +12,6 @@ import com.dawn.plugin.util.PluginAssert;
 import com.dawn.plugin.util.Response;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -33,7 +32,6 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * @author hforest-480s
  */
-@Slf4j
 @Component
 public class PluginAuthtokenInterceptor implements HandlerInterceptor {
 

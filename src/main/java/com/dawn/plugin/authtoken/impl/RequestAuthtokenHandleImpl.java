@@ -10,7 +10,6 @@ import com.dawn.plugin.util.CryptUtil;
 import com.dawn.plugin.util.RandomUtil;
 import com.dawn.plugin.util.Response;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,7 +34,6 @@ import java.util.Optional;
  *
  * @author hforest-480s
  */
-@Slf4j
 @Component
 @ConditionalOnProperty(name = {"plugin-status.auth-status"}, havingValue = "enable", matchIfMissing = true)
 public class RequestAuthtokenHandleImpl {

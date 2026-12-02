@@ -4,7 +4,6 @@ import com.dawn.plugin.redis.lock.impl.DataBaseDistributedLockImpl;
 import com.dawn.plugin.redis.lock.impl.RedisSingleDistributedLockImpl;
 import com.dawn.plugin.redis.primary.RedisKeyService;
 import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +13,6 @@ import org.springframework.stereotype.Service;
  * @author hforest-480s
  */
 @Data
-@Slf4j
 @Service
 @ConditionalOnProperty(name = {"plugin-status.redis-status"}, havingValue = "enable", matchIfMissing = true)
 public class RedisDistributedLock implements DistributedLock {

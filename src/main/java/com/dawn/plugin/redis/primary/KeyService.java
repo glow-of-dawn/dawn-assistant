@@ -57,14 +57,6 @@ public interface KeyService {
     String roundNo(String lastKey, int digLen);
 
     /**
-     * 获取一个16位随机串 可用做AES、SM4口令 / 建议预设在数据库中
-     *
-     * @param lastKey [key 末尾串 标识: redis.key: xxxx-xxxx-lastKey]
-     * @return String 返回串，定长补 0
-     */
-    //String getKeyLen16(String lastKey);
-
-    /**
      * 获取 algorithm-key
      *
      * @param authToken [authToken]

@@ -1,10 +1,8 @@
 package com.dawn.plugin.redis.primary.impl;
 
 import com.dawn.plugin.config.PluginConfig;
-import com.dawn.plugin.enmu.AlgEnmu;
 import com.dawn.plugin.enmu.LogEnmu;
 import com.dawn.plugin.enmu.VarEnmu;
-import com.dawn.plugin.entity.ccore.TabParams;
 import com.dawn.plugin.entity.ccore.TabRedis;
 import com.dawn.plugin.mapper.ccore.TabParamsMapper;
 import com.dawn.plugin.mapper.ccore.TabRedisMapper;
@@ -19,7 +17,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -77,24 +74,6 @@ public class DatabaseKeyServiceImpl extends AbstractRedisKeyService implements K
         log.debug(LogEnmu.LOG1.pair("获取序列", 1), keyIncrement, roundNo);
         return String.format("%0".concat(String.valueOf(digLen)).concat("d"), roundNo);
     }
-
-    /**
-     * 获取一个16位随机串 可用做AES、SM4口令 / 建议预设在数据库中
-     *
-     * @param lastKey [key 末尾串 标识: redis.key: x-x-lastKey]
-     * @return String 返回串，定长补 0
-     */
-//    @Override
-//    public String getKeyLen16(final String lastKey) {
-//        log.debug(LogEnmu.LOG2.value(), "设置aeskey", lastKey);
-//        TabParams tabParams = tabParamsMapper.findByAny(config.getSpringApplicationName(), AlgEnmu.ALGORITHM.name(), lastKey);
-//        if (Objects.isNull(tabParams)) {
-//            log.warn(LogEnmu.LOG3.value(), "getKeyLen16", config.getSpringApplicationName(), "AES:".concat(lastKey));
-//            return RandomUtil.getRandomChar(VarEnmu.SIXTEEN.ivalue());
-//        } else {
-//            return tabParams.getParamsValue();
-//        }
-//    }
 
     @Override
     public String getAlgorithmKey(final String authToken) {

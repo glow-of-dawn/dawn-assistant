@@ -1,5 +1,8 @@
 package com.dawn.plugin.datasource.datasource;
 
+import com.dawn.plugin.enmu.VarEnmu;
+import lombok.Getter;
+
 import java.time.Instant;
 import java.util.Objects;
 
@@ -9,6 +12,7 @@ import java.util.Objects;
  *
  * @author hforest-480s
  */
+@Getter
 public class DataType {
 
     private final String name;
@@ -23,23 +27,11 @@ public class DataType {
         this.timestamp = Instant.now().toEpochMilli();
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public Long getTimestamp() {
-        return timestamp;
-    }
-
-    public boolean isAction() {
-        return action;
-    }
-
     public void setAction(boolean action) {
         this.action = action;
         if (!action) {
             /* 如果为连接断裂则置于队列底 */
-            this.timestamp = Instant.now().toEpochMilli() * 2;
+            this.timestamp = Instant.now().toEpochMilli() * VarEnmu.TWO.ivalue();
         } else {
             /* 否则恢复连接 */
             this.timestamp = Instant.now().toEpochMilli();

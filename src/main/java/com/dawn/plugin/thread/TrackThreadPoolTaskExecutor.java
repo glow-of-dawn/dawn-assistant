@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class TrackThreadPoolTaskExecutor extends ThreadPoolTaskExecutor {
 
     private final Map<TimedFutureTask<?>, TimedTaskInfo> taskMap = new ConcurrentHashMap<>();
-    private final AtomicLong idGen = new AtomicLong(0);
+    private final AtomicLong idGen = new AtomicLong(VarEnmu.ZERO.ivalue());
 
     /**
      * [适用于不需要返回结果的任务]
@@ -40,7 +40,7 @@ public class TrackThreadPoolTaskExecutor extends ThreadPoolTaskExecutor {
      */
     @Override
     public void execute(@NotNull @NonNull Runnable task) {
-        TimedFutureTask<?> ft = createFutureTask(task, null);
+        TimedFutureTask<?> ft = createFutureTask(task);
         super.execute(ft);
     }
 
@@ -53,7 +53,7 @@ public class TrackThreadPoolTaskExecutor extends ThreadPoolTaskExecutor {
      */
     @Override
     public @NonNull Future<?> submit(@NonNull Runnable task) {
-        TimedFutureTask<?> ft = createFutureTask(task, null);
+        TimedFutureTask<?> ft = createFutureTask(task);
         super.execute(ft);
         return ft;
     }
@@ -194,9 +194,9 @@ public class TrackThreadPoolTaskExecutor extends ThreadPoolTaskExecutor {
         }
     }
 
-    private <V> TimedFutureTask<V> createFutureTask(Runnable runnable, V result) {
+    private <V> TimedFutureTask<V> createFutureTask(Runnable runnable) {
         TimedTaskInfo info = new TimedTaskInfo("t-" + idGen.incrementAndGet());
-        TimedFutureTask<V> ft = new TimedFutureTask<>(runnable, result, info) {
+        TimedFutureTask<V> ft = new TimedFutureTask<>(runnable, null, info) {
         };
         taskMap.put(ft, info);
         return ft;

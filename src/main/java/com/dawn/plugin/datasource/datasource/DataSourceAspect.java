@@ -12,6 +12,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -84,7 +85,7 @@ public class DataSourceAspect {
         /* 多数据源进行轮训 */
         type.pushTimestamp();
         /* 进行排序 */
-        datasources.sort((DataType dt1, DataType dt2) -> dt1.getTimestamp().compareTo(dt2.getTimestamp()));
+        datasources.sort(Comparator.comparing(DataType::getTimestamp));
         /* 数据源均衡打印 */
         datasources.forEach(ds ->
             log.debug(LogEnmu.LOG3.value(), "name", ds.getName(), "seq", ds.getTimestamp())
@@ -95,7 +96,7 @@ public class DataSourceAspect {
     @Before("@annotation(ds)")
     public void changeDataSource(JoinPoint point, TargetDataSource ds) {
         DataType type = DynamicDataSource.DATA_TYPE_MAP.get(ds.name());
-        log.debug(LogEnmu.LOG2.value(), "dataSource", ds.name());
+        log.debug(LogEnmu.LOG3.value(), "dataSource", ds.name(), point.getSignature().getDeclaringTypeName());
         DatabaseContextHolder.setDatabaseType(type);
     }
 }

@@ -75,7 +75,7 @@ public class PropertyDecryptionConfiguration {
                     /* 解密处理 */
                     Map<String, Object> propMap = new HashMap<>();
                     Arrays.stream(((EnumerablePropertySource<?>) source).getPropertyNames())
-                        .forEach(propName -> propMap.put(propName, propDecry(aes, headName, headNameList, propName, source.getProperty(propName))));
+                        .forEach(propName -> propMap.put(propName, propDecrypt(aes, headName, headNameList, propName, source.getProperty(propName))));
                     PropertySource<?> propSource = new MapPropertySource(source.getName(), propMap);
                     sources.replace(source.getName(), propSource);
                 });
@@ -91,7 +91,7 @@ public class PropertyDecryptionConfiguration {
          * @param propValue    [propValue]
          * @return Object
          */
-        private Object propDecry(String aes,
+        private Object propDecrypt(String aes,
                                  String headName,
                                  List<String> headNameList,
                                  String propName,
@@ -109,12 +109,12 @@ public class PropertyDecryptionConfiguration {
                 .filter(propVal::contains)
                 .findFirst()
                 .orElse(VarEnmu.NONE.value());
-            var encryVal = propVal.replace(headName.concat(algorithmType), VarEnmu.NONE.value());
+            var encryptVal = propVal.replace(headName.concat(algorithmType), VarEnmu.NONE.value());
             algorithmType = algorithmType.replace(VarEnmu.UNDERLINE.value(), VarEnmu.NONE.value());
             return switch (algorithmType) {
-                case "SM4" -> CryptUtil.decodeBase64BySm4Cbc(aes, aes, encryVal, Padding.PKCS5Padding, VarEnmu.UTF8.value());
-                case "AES" -> CryptUtil.decodeAesBase64(aes, encryVal);
-                default -> encryVal;
+                case "SM4" -> CryptUtil.decodeBase64BySm4Cbc(aes, aes, encryptVal, Padding.PKCS5Padding, VarEnmu.UTF8.value());
+                case "AES" -> CryptUtil.decodeAesBase64(aes, encryptVal);
+                default -> encryptVal;
             };
         }
 

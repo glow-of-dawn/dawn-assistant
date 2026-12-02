@@ -91,7 +91,7 @@ public class TestSimpleTask {
          */
         class PrimaryThread extends Thread {
             private final String groupId;
-            private final RedisKeyService redisKeyService;
+            private final RedisKeyService threadRedisKeyService;
             private final org.slf4j.Logger log;
             private final int count;
             private final AtomicReference<List<String>> atomList;
@@ -102,7 +102,7 @@ public class TestSimpleTask {
                                  int count,
                                  AtomicReference<List<String>> atomList) {
                 this.groupId = groupId;
-                this.redisKeyService = redisKeyService;
+                this.threadRedisKeyService = redisKeyService;
                 this.log = log;
                 this.count = count;
                 this.atomList = atomList;
@@ -113,7 +113,7 @@ public class TestSimpleTask {
                 var i = VarEnmu.ZERO.ivalue();
                 log.info(LogEnmu.LOG2.value(), "组", groupId);
                 while (i < count) {
-                    var primary = redisKeyService.getPrimary();
+                    var primary = threadRedisKeyService.getPrimary();
                     atomList.get().add(primary);
                     i++;
                 }

@@ -3,7 +3,6 @@ package com.dawn.plugin.controller.service;
 import com.dawn.plugin.config.PluginConfig;
 import com.dawn.plugin.enmu.VarEnmu;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -24,7 +23,6 @@ import java.util.Objects;
  *
  * @author bhyt2
  */
-@Slf4j
 @Service
 @ConditionalOnProperty(name = {"plugin-rest-controller.user-status"}, havingValue = "enable", matchIfMissing = true)
 public class AuthTokenUserRestService {

@@ -1,6 +1,5 @@
 package com.dawn.plugin.util;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 
@@ -13,7 +12,6 @@ import java.util.Set;
  *
  * @author hforest-480s
  */
-@Slf4j
 public class BeanUtil {
 
     private BeanUtil() {

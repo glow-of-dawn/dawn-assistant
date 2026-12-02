@@ -135,20 +135,20 @@ public class DataEncryptAspect {
 
     private void setArgs(Object[] args, Map<Integer, EncryptEntity> posMap) {
         /* 遍历所有的参数 */
-        int ePos = 0;
+        int ePos = VarEnmu.ZERO.ivalue();
         for (Object arg : args) {
             /* 辨别class是否需要加解密处理 */
             if (!Objects.isNull(arg.getClass().getAnnotation(EncryptEntity.class))) {
                 Field[] fields = arg.getClass().getDeclaredFields();
                 Map<String, Method> methodMap = getMethods(arg);
                 for (Field field : fields) {
-                    EncryptEntity encrypEntity = field.getAnnotation(EncryptEntity.class);
-                    if (!Objects.isNull(encrypEntity)) {
+                    EncryptEntity encryptEntity = field.getAnnotation(EncryptEntity.class);
+                    if (!Objects.isNull(encryptEntity)) {
                         /* 需要加密处理 */
                         Method getMethod = methodMap.get("get".concat(field.getName().toLowerCase()));
                         Method setMethod = methodMap.get("set".concat(field.getName().toLowerCase()));
                         Object val = ReflectionUtils.invokeMethod(getMethod, arg);
-                        val = encrypData(String.valueOf(val), encrypEntity);
+                        val = encrypData(String.valueOf(val), encryptEntity);
                         ReflectionUtils.invokeMethod(setMethod, arg, val);
                     }
                 }

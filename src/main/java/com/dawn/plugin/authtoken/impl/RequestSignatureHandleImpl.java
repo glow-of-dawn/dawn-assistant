@@ -62,8 +62,8 @@ public class RequestSignatureHandleImpl {
         };
 
         Assert.isTrue(Objects.equals(signature, sign),
-            "请求报文签名验证失败:signature[".concat(signature)
-                .concat("] sign:").concat(sign)
+            "请求报文签名验证失败:signature[".concat(String.valueOf(signature))
+                .concat("] sign:").concat(String.valueOf(sign))
                 .concat("] timestamp:").concat(timestamp)
                 .concat("]"));
 

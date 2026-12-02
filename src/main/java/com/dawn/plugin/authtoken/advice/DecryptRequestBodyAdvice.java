@@ -10,7 +10,6 @@ import com.dawn.plugin.util.PluginAssert;
 import com.dawn.plugin.util.Response;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.SneakyThrows;
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -34,7 +33,6 @@ import java.util.Optional;
  *
  * @author hforest-480s
  */
-@Slf4j
 @ControllerAdvice
 @ConditionalOnProperty(name = {"plugin-status.auth-status"}, havingValue = "enable", matchIfMissing = true)
 public class DecryptRequestBodyAdvice implements RequestBodyAdvice {

@@ -79,7 +79,7 @@ public class LoadParams {
                 () -> {
                     /* 参数提取 */
                     Optional.ofNullable(tabParamsMapper.findByClassAndNameAndKey(springApplicationName, name, key))
-                        .ifPresentOrElse(tabParams -> atomVal.set(propDecry(tabParams.getParamsValue())),
+                        .ifPresentOrElse(tabParams -> atomVal.set(propDecrypt(tabParams.getParamsValue())),
                             () -> atomVal.set(devVal));
                     redisTemplate.opsForValue().set(lastKey, atomVal.get(), Duration.ofSeconds(redisKeyService.getRedisShot5mExpires()));
                 });
@@ -120,7 +120,7 @@ public class LoadParams {
      * @return String
      */
     @SneakyThrows
-    public String propDecry(String propValue) {
+    public String propDecrypt(String propValue) {
         String headName = "ENC_COMMON_";
         log.debug(LogEnmu.LOG3.value(), "propertySource", headName, propValue);
         if (StringUtils.isBlank(propValue)
@@ -128,9 +128,9 @@ public class LoadParams {
             || propValue.indexOf(headName) == VarEnmu.IIT_MINUS_ONE.ivalue()) {
             return propValue;
         } else {
-            var encryVal = propValue.replace(headName, VarEnmu.NONE.value());
+            var encryptVal = propValue.replace(headName, VarEnmu.NONE.value());
             var algorithmKey = loadKey(AlgEnmu.ALGORITHM.algorithm(), VarEnmu.KEY.value());
-            return CryptUtil.decodeBase64ByWorld(algorithmKey, algorithmKey, encryVal, AlgEnmu.AES.transformation(), AlgEnmu.AES.algorithm(), VarEnmu.UTF8.value());
+            return CryptUtil.decodeBase64ByWorld(algorithmKey, algorithmKey, encryptVal, AlgEnmu.AES.transformation(), AlgEnmu.AES.algorithm(), VarEnmu.UTF8.value());
         }
     }
 

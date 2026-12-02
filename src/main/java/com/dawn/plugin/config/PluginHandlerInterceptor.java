@@ -46,7 +46,7 @@ public class PluginHandlerInterceptor implements HandlerInterceptor {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         var out = response.getWriter();
-        out.print(String.format(VarEnmu.JSON_RESPONSE.value(), CodeEnmu.HTTP_463.icode(), VarEnmu.FALSE.value(), CodeEnmu.HTTP_463.description()));
+        out.printf(VarEnmu.JSON_RESPONSE.value(), CodeEnmu.HTTP_463.icode(), VarEnmu.FALSE.value(), CodeEnmu.HTTP_463.description());
         out.flush();
         out.close();
         log.debug(LogEnmu.LOG2.value(), "拦截处理", request);

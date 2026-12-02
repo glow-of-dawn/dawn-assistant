@@ -3,7 +3,6 @@ package com.dawn.plugin.controller;
 import com.dawn.plugin.authtoken.Authtoken;
 import com.dawn.plugin.controller.service.DatabaseRestService;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +18,6 @@ import java.lang.reflect.InvocationTargetException;
  *
  * @author hforest-480s
  */
-@Slf4j
 @RestController
 @RequestMapping(value = "/rest/database/service")
 @ConditionalOnProperty(name = {"plugin-rest-controller.assistant-status"}, havingValue = "enable", matchIfMissing = true)

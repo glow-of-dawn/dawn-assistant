@@ -21,11 +21,11 @@ import java.util.Set;
 @Slf4j
 public class DynamicDataSource extends AbstractRoutingDataSource {
 
-    static final Map<String, Set<String>> PACKAGE_8_METHODS_MAP = new HashMap<>();
-    static final Map<String, List<DataType>> PACKAGE_METHOD_8_DATASOURCE_MAP = new HashMap<>();
-    static final Map<String, DataType> DATA_TYPE_MAP = new HashMap<>();
+    static final Map<String, Set<String>> PACKAGE_8_METHODS_MAP = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
+    static final Map<String, List<DataType>> PACKAGE_METHOD_8_DATASOURCE_MAP = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
+    static final Map<String, DataType> DATA_TYPE_MAP = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
     /* 全包包含对应表 */
-    private static final Map<String, List<DataType>> PACKAGE_ALL_DATASOURCE_MAP = new HashMap<>();
+    private static final Map<String, List<DataType>> PACKAGE_ALL_DATASOURCE_MAP = HashMap.newHashMap(VarEnmu.SIXTEEN.ivalue());
 
     /**
      * [获取动态数据源信息]
@@ -78,7 +78,7 @@ public class DynamicDataSource extends AbstractRoutingDataSource {
         DATA_TYPE_MAP.put(dataType.getName(), dataType);
         log.debug(LogEnmu.LOG6.value(), "datasource.5", dataType, "packageName.5", packageName, "defs", defs);
         if (defs.contains(VarEnmu.STAR.value())) {
-            List<DataType> ds = PACKAGE_ALL_DATASOURCE_MAP.computeIfAbsent(packageName, k -> new ArrayList<>());
+            List<DataType> ds = PACKAGE_ALL_DATASOURCE_MAP.computeIfAbsent(packageName, _ -> new ArrayList<>());
             if (!ds.contains(dataType)) {
                 ds.add(dataType);
             }
@@ -86,13 +86,13 @@ public class DynamicDataSource extends AbstractRoutingDataSource {
         /* package-function: datasourceList */
         for (String defName : defs) {
             String packageDefPath = packageName.concat("-").concat(defName);
-            List<DataType> datasources = PACKAGE_METHOD_8_DATASOURCE_MAP.computeIfAbsent(packageDefPath, k -> new ArrayList<>());
+            List<DataType> datasources = PACKAGE_METHOD_8_DATASOURCE_MAP.computeIfAbsent(packageDefPath, _ -> new ArrayList<>());
             if (!datasources.contains(dataType)) {
                 datasources.add(dataType);
             }
         }
         /* package & methods ---> PACKAGE_8_METHODS_MAP */
-        Set<String> pms = PACKAGE_8_METHODS_MAP.computeIfAbsent(packageName, k -> new HashSet<>());
+        Set<String> pms = PACKAGE_8_METHODS_MAP.computeIfAbsent(packageName, _ -> new HashSet<>());
         defs.stream()
             .filter(defName -> !VarEnmu.STAR.value().equals(defName))
             .forEach(pms::add);

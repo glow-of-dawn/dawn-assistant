@@ -60,9 +60,9 @@ public class MulRestController {
     private AssistantRestService assistantRestService;
     private AuthTokenAccountsRestService authTokenAccountsRestService;
     private SvrRestService svrService;
-    private DatabaseRestService databaseRestService;
-    private RedisDatabaseRestService redisDatabaseRestService;
-    private QueueRedisRestService queueRedisRestService;
+    private final DatabaseRestService databaseRestService;
+    private final RedisDatabaseRestService redisDatabaseRestService;
+    private final QueueRedisRestService queueRedisRestService;
     private final PluginConfig config;
     private final PluginRestClient pluginRestClient;
     private final RedisTemplate<String, String> redisTemplate;
@@ -338,6 +338,23 @@ public class MulRestController {
 
         responseRedis = redisDatabaseRestService.redisVsDatabase();
         log.info(LogEnmu.LOG3.value(), code, "redis-vs-database", responseRedis);
+
+        responseRedis = queueRedisRestService.publisherRedisService(
+            Map.of("name", "publisher", VarEnmu.ID.value(), VarEnmu.SIX.value()));
+        log.info(LogEnmu.LOG3.value(), code, "publisherRedisService", responseRedis);
+
+        responseRedis = queueRedisRestService.producerRedisService(VarEnmu.MASTER.value(),
+            Map.of("name", "producer", VarEnmu.ID.value(), RandomUtil.getRandomChar(VarEnmu.TEN.ivalue())).toString());
+        log.info(LogEnmu.LOG3.value(), code, "producerRedisService.master", responseRedis);
+        responseRedis = queueRedisRestService.producerRedisService(VarEnmu.SLAVE.value(),
+            Map.of("name", "producer", VarEnmu.ID.value(), RandomUtil.getRandomChar(VarEnmu.TEN.ivalue())).toString());
+        log.info(LogEnmu.LOG3.value(), code, "producerRedisService.slave", responseRedis);
+
+        responseRedis = queueRedisRestService.producerRedisMessage(VarEnmu.THREE.ivalue(), VarEnmu.FIVE.ivalue());
+        log.info(LogEnmu.LOG3.value(), code, "producerRedisMessage", responseRedis);
+
+        responseRedis = queueRedisRestService.producerTest();
+        log.info(LogEnmu.LOG3.value(), code, "producerTest", responseRedis);
 
         return new Response<>().success().message("redis is success");
     }

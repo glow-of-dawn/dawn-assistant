@@ -2,7 +2,6 @@ package com.dawn.plugin.authtoken.impl;
 
 import com.dawn.plugin.authtoken.Authtoken;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -12,7 +11,6 @@ import org.springframework.stereotype.Component;
  *
  * @author hforest-480s
  */
-@Slf4j
 @Component
 @ConditionalOnProperty(name = {"plugin-status.auth-status"}, havingValue = "enable", matchIfMissing = true)
 public class RequestRightHandleImpl {

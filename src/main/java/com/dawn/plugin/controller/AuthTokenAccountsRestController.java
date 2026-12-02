@@ -3,7 +3,6 @@ package com.dawn.plugin.controller;
 import com.dawn.plugin.controller.service.AuthTokenAccountsRestService;
 import com.dawn.plugin.util.Response;
 import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author hforest-480s
  */
-@Slf4j
 @Data
 @RestController
 @RequestMapping(value = "/rest/authtoken/account/")

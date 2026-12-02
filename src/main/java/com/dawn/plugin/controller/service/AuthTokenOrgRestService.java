@@ -3,7 +3,6 @@ package com.dawn.plugin.controller.service;
 import com.dawn.plugin.entity.ccore.TabOrggroup;
 import com.dawn.plugin.mapper.ccore.TabOrggroupMapper;
 import com.dawn.plugin.util.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +14,6 @@ import java.util.List;
  *
  * @author bhyt2
  */
-@Slf4j
 @Service
 @ConditionalOnProperty(name = {"plugin-rest-controller.org-status"}, havingValue = "enable", matchIfMissing = true)
 public class AuthTokenOrgRestService {
