@@ -1,0 +1,8 @@
+[languages.java]
+languageLevel = "25"
+
+[languages.java.gradle]
+jvm = "D:/opt/java/jdk-2x"
+userHome = 'D:\opt\gradle\.gradle'
+distribution = "local"
+home = 'D:\opt\gradle\gradle-9.x'

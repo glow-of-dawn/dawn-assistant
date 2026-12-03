@@ -42,7 +42,7 @@ public class StaticRedisSchedulingService {
      * 秒 分 时 日 月 星期 年份
      *
      **/
-    @Scheduled(cron = "#{'${schedule.refresh-dynamic-scheduled-tasks-cron:30 * * * * ?}'}")
+    @Scheduled(cron = "#{'${plugin-schedule.refresh-dynamic-scheduled-tasks-cron:30 * * * * ?}'}")
     public void refreshDynamicScheduledTasks() {
         log.debug(LogEnmu.LOG1.value(), "redis任务调度");
         /* redis服务状态检查 */
